@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ordenes-service
+  data:
+    mongodb:
+      # Cambiado de localhost a mongodb-container
+      uri: mongodb://mongodb-container:27017/ordenes
+
+eureka:
+  client:
+    service-url:
+      # Cambiado de localhost a eureka-server
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+aws:
+  region: us-east-1
+  # Cambiado de localhost a localstack-main
+  endpoint: http://localstack:4566
+  accessKey: test
+  secretKey: test
+  logGroupName: ordenes-log-group
+
+logging:
+  config: classpath:log4j2-spring.xml
